@@ -168,27 +168,33 @@ R² was given the highest weight because predictive accuracy is the most importa
 
 ### Model Evaluation Table
 
-| Model | MSE | MAE | RMSE | R² | Train Time |
-|-------|-----|-----|------|----|------------|
-| Linear Regression | 93.907535 | 7.087400 | 9.690590 | 0.000186 | 0.002228 |
-| Ridge | 93.871945 | 7.089869 | 9.688754 | 0.000565 | 0.001825 |
-| Lasso | 93.925952 | 7.197025 | 9.691540 | -0.000010 | 0.001827 |
-| Decision Tree | 141.075000 | 6.655000 | 11.877500 | -0.501997 | 0.006959 |
-| Random Forest | 68.261340 | 5.104400 | 8.262042 | 0.273235 | 0.494874 |
-| Gradient Boosting | 68.264419 | 5.399247 | 8.262228 | 0.273203 | 0.242785 |
-| XGBoost | 69.445058 | 5.394202 | 8.333370 | 0.260633 | 0.118432 |
-| KNN | 92.842800 | 6.670000 | 9.635497 | 0.011522 | 0.004623 |
+| Model | MSE | MAE | RMSE | R² | Train Time (s) |
+|-------|-----|-----|------|----|----------------|
+| Linear Regression | 100.778977 | 7.503935 | 10.038873 | -0.039950 | 0.025927 |
+| Ridge | 100.771239 | 7.503699 | 10.038488 | -0.039870 | 0.006169 |
+| Lasso | 98.190654 | 7.426094 | 9.909120 | -0.013241 | 0.001850 |
+| Decision Tree | 120.155000 | 6.205000 | 10.961524 | -0.239894 | 0.008353 |
+| Random Forest | 70.946067 | 5.211850 | 8.422949 | 0.267899 | 0.490055 |
+| Gradient Boosting | 76.683949 | 5.706155 | 8.756937 | 0.208689 | 0.232694 |
+| XGBoost | 85.340440 | 5.920842 | 9.237989 | 0.119362 | 0.183441 |
+| KNN | 91.181400 | 6.731000 | 9.548895 | 0.059088 | 0.003185 |
 
 
 
 ### TOPSIS Ranking Table
 
 | Rank | Model | TOPSIS Score |
-|------|--------|--------------|
-| 1 | XGBoost | 0.948 |
-| 2 | Gradient Boosting | 0.904 |
-| 3 | Random Forest | 0.821 |
-| ... | ... | ... |
+|------|-------|--------------|
+| 1 | Gradient Boosting | 0.853068 |
+| 2 | Random Forest | 0.826663 |
+| 3 | XGBoost | 0.703798 |
+| 4 | KNN | 0.602480 |
+| 5 | Lasso | 0.470304 |
+| 6 | Ridge | 0.422884 |
+| 7 | Linear Regression | 0.420562 |
+| 8 | Decision Tree | 0.172641 |
+
+**Best Model: Gradient Boosting** (TOPSIS Score: 0.853068)
 
 The model with the highest TOPSIS score is selected as the optimal model.
 
@@ -201,8 +207,9 @@ The bar graph shows the TOPSIS score of each model.
 Interpretation:
 
 - Higher score → Closer to ideal solution
-- Ensemble models outperform linear models
+- Ensemble models (Gradient Boosting, Random Forest, XGBoost) significantly outperform linear models
 - Tree-based methods capture non-linear simulation dynamics effectively
+- Despite Random Forest having the best R² (0.2679), Gradient Boosting ranks first due to its balanced performance across all criteria
 
 
 
@@ -210,12 +217,14 @@ Interpretation:
 
 Observations:
 
-- Tree-based ensemble methods outperform linear models.
-- The simulation environment exhibits non-linear behavior.
-- Random Forest and XGBoost effectively capture feature interactions.
-- Training time introduces trade-offs between performance and efficiency.
+- Tree-based ensemble methods outperform linear models across all metrics.
+- The simulation environment exhibits non-linear behavior, explaining why linear models (Linear Regression, Ridge, Lasso) achieve near-zero or negative R² scores.
+- Gradient Boosting achieves the best TOPSIS score by balancing error metrics, predictive accuracy, and computational efficiency.
+- Random Forest achieves the highest R² (0.2679) but ranks second due to longer training time (0.49s).
+- Decision Tree performs worst overall, suffering from overfitting with the highest MSE (120.16) and lowest R² (-0.24).
+- KNN, despite its simplicity, ranks 4th overall, benefiting greatly from its low training time.
 
-Using TOPSIS ensures balanced decision-making across all evaluation criteria.
+Using TOPSIS ensures balanced decision-making across all evaluation criteria rather than optimizing for a single metric.
 
 
 
@@ -228,11 +237,11 @@ This project demonstrates:
 - Multi-criteria evaluation
 - Scientific model selection using TOPSIS
 
-The best model selected using TOPSIS provides an optimal balance between:
+The best model selected using TOPSIS — **Gradient Boosting** — provides an optimal balance between:
 
-- Accuracy
-- Error minimization
-- Computational efficiency
+- Accuracy (R²: 0.2087)
+- Error minimization (MSE: 76.68, RMSE: 8.76, MAE: 5.71)
+- Computational efficiency (Training Time: 0.23s)
 
 This approach ensures robust and unbiased model selection.
 
@@ -267,6 +276,7 @@ CartPole-Simulation-ML/
 2. Install required libraries.
 3. Run all cells.
 4. Results and rankings will be generated automatically.
+5. CSV files (`simulation_data.csv` and `model_ranking_topsis.csv`) will be downloaded automatically.
 
 
 
